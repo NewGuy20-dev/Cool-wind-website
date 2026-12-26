@@ -2,21 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { TaskService } from '@/lib/supabase/tasks';
 import { TaskStatus, TaskPriority, TaskSearchParams, TaskUpdateRequest, TaskSource, TaskCreateRequest, Json } from '@/lib/types/database';
 import { z } from 'zod';
+import { ADMIN_COOKIE, sessionValid } from '@/lib/admin-session';
 
-// Simple admin authentication (in production, use proper auth)
-const ADMIN_KEY = process.env.ADMIN_KEY || 'admin123';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
-
-function authenticateAdmin(request: NextRequest): boolean {
-  const authHeader = request.headers.get('Authorization');
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    return false;
-  }
-  
-  const token = authHeader.substring(7);
-  const validTokens = [ADMIN_KEY, ADMIN_PASSWORD].filter((value): value is string => Boolean(value));
-  return validTokens.includes(token);
-}
+const authenticateAdmin = (request: NextRequest) => sessionValid(request.cookies.get(ADMIN_COOKIE)?.value);
 
 // Strict Zod validation schema for task creation
 const TaskCreateSchema = z.object({
@@ -44,7 +32,7 @@ const TaskCreateSchema = z.object({
 
 export async function GET(request: NextRequest) {
   // Authenticate admin
-  if (!authenticateAdmin(request)) {
+  if (!(await authenticateAdmin(request))) {
     return NextResponse.json(
       { error: 'Unauthorized' },
       { status: 401 }
@@ -249,7 +237,7 @@ export async function GET(request: NextRequest) {
 
 export async function PATCH(request: NextRequest) {
   // Authenticate admin
-  if (!authenticateAdmin(request)) {
+  if (!(await authenticateAdmin(request))) {
     return NextResponse.json(
       { error: 'Unauthorized' },
       { status: 401 }
@@ -395,7 +383,7 @@ export async function PATCH(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   // Authenticate admin
-  if (!authenticateAdmin(request)) {
+  if (!(await authenticateAdmin(request))) {
     return NextResponse.json(
       { error: 'Unauthorized' },
       { status: 401 }
@@ -468,7 +456,7 @@ export async function POST(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   // Authenticate admin
-  if (!authenticateAdmin(request)) {
+  if (!(await authenticateAdmin(request))) {
     return NextResponse.json(
       { error: 'Unauthorized' },
       { status: 401 }

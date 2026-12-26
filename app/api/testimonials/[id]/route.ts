@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
 import { getTestimonialById, updateTestimonial, deleteTestimonial } from '@/lib/supabase/direct-query'
 
@@ -90,6 +91,7 @@ export async function PATCH(
       )
     }
     
+    revalidatePath('/testimonials')
     return NextResponse.json({ testimonial: data })
   } catch (error) {
     console.error('Unexpected error:', error)
@@ -118,6 +120,7 @@ export async function DELETE(
       )
     }
     
+    revalidatePath('/testimonials')
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error('Unexpected error:', error)

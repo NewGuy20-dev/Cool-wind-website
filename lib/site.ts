@@ -28,3 +28,6 @@ export const GOOGLE_REVIEWS = [
 	{ quote: 'Quality good', name: 'Sethu Sivan', rating: 4 },
 	{ quote: 'Good', name: 'Joju AR', rating: 5 },
 ] as const
+
+/** Example rows that sql/08_testimonials_schema.sql adds to a new database. They are not real customers, so the site never shows them. */
+export const EXAMPLE_REVIEWERS = ['Priya M.', 'Ravi K.', 'Sarah J.', 'Anil R.', 'Meera S.', 'Thomas V.', 'Lakshmi P.', 'Rajesh M.']

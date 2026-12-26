@@ -1,16 +1,31 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { ADMIN_COOKIE, sessionValid } from '@/lib/admin-session'
 
-export function middleware(request: NextRequest) {
-  // Redirect any remaining /ml or /en prefixed URLs to root
-  if (request.nextUrl.pathname.startsWith('/ml/') || request.nextUrl.pathname.startsWith('/en/')) {
-    const newPath = request.nextUrl.pathname.replace(/^\/(ml|en)/, '') || '/'
-    return NextResponse.redirect(new URL(newPath, request.url))
-  }
-  
-  return NextResponse.next()
+/** Everything that reads or changes customer data needs the dashboard login. */
+function needsLogin(path: string, method: string) {
+	if (path === '/api/admin/auth') return false
+	if (path === '/api/tasks/auto-create') return false // written to by the chat assistant
+	if (path === '/api/testimonials') return method !== 'POST' // customers can still send a review
+	return ['/api/admin/', '/api/tasks', '/api/tickets', '/api/testimonials/', '/api/notifications', '/dashboard-wind-ops/'].some((p) => path.startsWith(p))
+}
+
+export async function middleware(request: NextRequest) {
+	const { pathname } = request.nextUrl
+
+	if (needsLogin(pathname, request.method) && !(await sessionValid(request.cookies.get(ADMIN_COOKIE)?.value))) {
+		return pathname.startsWith('/api/')
+			? NextResponse.json({ error: 'Sign in to the dashboard first' }, { status: 401 })
+			: NextResponse.redirect(new URL('/dashboard-wind-ops', request.url))
+	}
+
+	// Old language-prefixed links
+	if (pathname.startsWith('/ml/') || pathname.startsWith('/en/')) {
+		return NextResponse.redirect(new URL(pathname.replace(/^\/(ml|en)/, '') || '/', request.url))
+	}
+	return NextResponse.next()
 }
 
 export const config = {
-  matcher: ['/((?!api|_next|_vercel|admin|.*\\..*).*)'],
+	matcher: ['/((?!_next|_vercel|.*\\..*).*)', '/api/:path*'],
 }

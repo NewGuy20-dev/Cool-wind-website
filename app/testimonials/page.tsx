@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Btn, Facts, H, Quote, Section, Stars } from '@/components/site/ui'
-import { BUSINESS, GOOGLE_REVIEWS } from '@/lib/site'
+import { BUSINESS, EXAMPLE_REVIEWERS, GOOGLE_REVIEWS } from '@/lib/site'
 
 export const metadata: Metadata = {
 	title: 'Customer Reviews | Cool Wind Services, Thiruvalla',
@@ -9,15 +9,12 @@ export const metadata: Metadata = {
 }
 export const revalidate = 600
 
-/** Example rows that sql/08_testimonials_schema.sql adds to a new database. They are not real customers, so never show them. */
-const SEED_NAMES = ['Priya M.', 'Ravi K.', 'Sarah J.', 'Anil R.', 'Meera S.', 'Thomas V.', 'Lakshmi P.', 'Rajesh M.']
-
 type SiteReview = { id: string; customer_name: string; review_text: string; rating: number }
 async function siteReviews(): Promise<SiteReview[]> {
 	try {
 		const { queryTestimonials } = await import('@/lib/supabase/direct-query')
 		const { data } = await queryTestimonials({ status: 'approved', limit: 60 })
-		return ((data || []) as SiteReview[]).filter((r) => !SEED_NAMES.includes(r.customer_name?.trim()))
+		return ((data || []) as SiteReview[]).filter((r) => !EXAMPLE_REVIEWERS.includes(r.customer_name?.trim()))
 	} catch { return [] }
 }
 
