@@ -1,172 +1,54 @@
-'use client'
+/* eslint-disable @next/next/no-img-element */
+import type { Metadata } from 'next'
+import { Btn, H, Section } from '@/components/site/ui'
+import data from '@/data/portfolio.json'
+import { wa } from '@/lib/site'
 
-import React, { useState } from 'react'
-import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { MapPin, Calendar, ArrowLeft, Filter } from 'lucide-react'
-import portfolioData from '@/data/portfolio.json'
+export const metadata: Metadata = {
+	title: 'Our Work | AC and Fridge Jobs in Thiruvalla - Cool Wind',
+	description: 'AC installations, AC repairs and fridge repairs by Cool Wind across Thiruvalla and Pathanamthitta.',
+	alternates: { canonical: '/portfolio' },
+}
 
+const KINDS: Record<string, string> = { installation: 'Installation', ac_repair: 'AC repair', refrigerator_repair: 'Fridge repair', spare_parts: 'Spare parts' }
+const WORK = [
+	{ title: 'AC installation and repair', href: '/services/ac-repair', img: 'indoor', alt: 'A white split AC on a wall', bg: 'var(--ice)', pos: '50% 50%' },
+	{ title: 'Fridge repair', href: '/services/refrigerator-repair', img: 'fridge', alt: 'A blue fridge with its door open', bg: 'var(--blue)', pos: '50% 48%' },
+	{ title: 'Spare parts', href: '/services/spare-parts', img: 'explode', alt: 'An AC unit taken apart to show its parts', bg: 'var(--navy)', pos: '50% 50%' },
+]
+
+/** To add a job, add it to data/portfolio.json. Put its photo in public/img/jobs and set "image" to "/img/jobs/name.webp". */
 export default function PortfolioPage() {
-  const [selectedCategory, setSelectedCategory] = useState<string>('all')
-  
-  const categories = [
-    { id: 'all', label: 'All Projects' },
-    { id: 'ac_repair', label: 'AC Services' },
-    { id: 'refrigerator_repair', label: 'Refrigerator Services' },
-    { id: 'installation', label: 'Installations' },
-    { id: 'spare_parts', label: 'Spare Parts' }
-  ]
-
-  const filteredProjects = selectedCategory === 'all' 
-    ? portfolioData.projects 
-    : portfolioData.projects.filter(p => p.category === selectedCategory)
-
-  const containerVariants = {
-    hidden: {},
-    show: { transition: { staggerChildren: 0.1 } }
-  }
-  
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.4 } }
-  }
-
-  return (
-    <main className="min-h-screen bg-neutral-50">
-      {/* Header */}
-      <section className="bg-gradient-to-br from-primary-50 to-secondary-50 py-16">
-        <div className="mx-auto max-w-6xl px-4">
-          <Link href="/" className="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 mb-6">
-            <ArrowLeft size={20} />
-            Back to Home
-          </Link>
-          
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <h1 className="text-4xl md:text-5xl font-bold text-neutral-800 mb-4">
-              Our Portfolio
-            </h1>
-            <p className="text-lg text-neutral-600 max-w-2xl">
-              Browse through our completed projects and installations. We take pride in delivering quality service to our customers across Thiruvalla and Pathanamthitta.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Filter Section */}
-      <section className="py-8 bg-white border-b">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="flex items-center gap-3 mb-4">
-            <Filter size={20} className="text-neutral-600" />
-            <span className="font-medium text-neutral-700">Filter by Category:</span>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            {categories.map((category) => (
-              <button
-                key={category.id}
-                onClick={() => setSelectedCategory(category.id)}
-                className={`px-4 py-2 rounded-lg font-medium transition-all ${
-                  selectedCategory === category.id
-                    ? 'bg-primary-600 text-white shadow-md'
-                    : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
-                }`}
-              >
-                {category.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Grid */}
-      <section className="py-16">
-        <div className="mx-auto max-w-6xl px-4">
-          {filteredProjects.length === 0 ? (
-            <div className="text-center py-16">
-              <p className="text-neutral-600 text-lg">No projects found in this category.</p>
-            </div>
-          ) : (
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              animate="show"
-              className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
-            >
-              {filteredProjects.map((project) => (
-                <motion.div
-                  key={project.id}
-                  variants={itemVariants}
-                  className="card overflow-hidden hover:shadow-xl transition-shadow"
-                >
-                  {/* Project Image Placeholder */}
-                  <div className="aspect-video bg-gradient-to-br from-primary-100 to-secondary-100 flex items-center justify-center">
-                    <div className="text-center p-6">
-                      <p className="text-sm text-neutral-600 font-medium">
-                        {project.category.replace('_', ' ').toUpperCase()}
-                      </p>
-                    </div>
-                  </div>
-                  
-                  {/* Project Details */}
-                  <div className="p-6">
-                    {project.featured && (
-                      <span className="inline-block px-3 py-1 bg-secondary-100 text-secondary-700 text-xs font-semibold rounded-full mb-3">
-                        Featured
-                      </span>
-                    )}
-                    
-                    <h3 className="text-xl font-bold text-neutral-800 mb-3">
-                      {project.title}
-                    </h3>
-                    
-                    <p className="text-neutral-600 mb-4">
-                      {project.description}
-                    </p>
-                    
-                    <div className="flex flex-col gap-2 text-sm text-neutral-500">
-                      <div className="flex items-center gap-2">
-                        <MapPin size={16} className="text-primary-600" />
-                        {project.location}
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Calendar size={16} className="text-primary-600" />
-                        {new Date(project.date).toLocaleDateString('en-US', {
-                          year: 'numeric',
-                          month: 'long',
-                          day: 'numeric'
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          )}
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-16 bg-primary-50">
-        <div className="mx-auto max-w-4xl px-4 text-center">
-          <h2 className="text-3xl font-bold text-neutral-800 mb-4">
-            Ready to Start Your Project?
-          </h2>
-          <p className="text-lg text-neutral-600 mb-8">
-            Get in touch with us today for a free consultation and quote.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link href="/#contact" className="btn-primary">
-              Get a Quote
-            </Link>
-            <Link href="/services" className="btn-secondary">
-              View Our Services
-            </Link>
-          </div>
-        </div>
-      </section>
-    </main>
-  )
+	return (
+		<>
+			<section style={{ background: 'var(--mist)', paddingBlock: 'clamp(44px, 6vw, 88px)' }}><div className="wrap split" style={{ alignItems: 'flex-end' }}>
+				<div style={{ flex: '1.6 1 min(420px, 100%)' }}><H as="h1" size="xl">Our work</H></div>
+				<p className="lead" style={{ flex: '1 1 320px' }}>Repairs and installations in homes and businesses across Thiruvalla and Pathanamthitta.</p>
+			</div></section>
+			<Section>
+				<div style={{ display: 'grid', gap: 'clamp(56px, 6vw, 88px)' }}>
+					{data.projects.map((p) => {
+						const when = new Date(p.date).toLocaleDateString('en-IN', { month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' })
+						const words = <><p style={{ margin: 0, fontWeight: 650 }}>{KINDS[p.category] || 'Job'}, {when}</p><h2 className="h" style={{ marginTop: 18, fontSize: p.image ? 'clamp(32px, 3.8vw, 54px)' : 'clamp(44px, 7.4vw, 108px)' }}>{p.title}</h2><p style={{ margin: '22px 0 0', fontSize: 'clamp(18px, 1.6vw, 22px)', lineHeight: 1.5, maxWidth: '30em' }}>{p.description}</p></>
+						return p.image
+							? <article key={p.id} className="split" style={{ alignItems: 'flex-end', gap: '28px clamp(32px, 5vw, 72px)' }}><img src={p.image} alt={p.title} loading="lazy" style={{ flex: '2 1 min(460px, 100%)', minWidth: 0, width: '100%', height: 'clamp(280px, 40vw, 560px)', objectFit: 'cover', borderRadius: 32 }} /><div style={{ flex: '1 1 280px' }}>{words}</div></article>
+							: <article key={p.id} className="panel" style={{ background: 'var(--yellow)', padding: 'clamp(28px, 5vw, 72px)' }}>{words}</article>
+					})}
+				</div>
+			</Section>
+			<Section style={{ paddingTop: 0 }}>
+				<H>The jobs we do most</H>
+				<div className="row" style={{ marginTop: 'clamp(32px, 4vw, 56px)' }}>
+					{WORK.map((w) => (
+						<article key={w.href} className={`panel svc ${w.bg.includes('navy') ? 'dark' : ''}`} style={{ flex: '1 1 min(300px, 100%)', background: w.bg }}>
+							<div className="panel-pad" style={{ paddingBottom: 0 }}><h3 className="h h-xs">{w.title}</h3></div>
+							<img src={`/img/${w.img}.webp`} alt={w.alt} loading="lazy" style={{ height: 'auto', aspectRatio: '1.25', objectFit: w.img === 'explode' ? 'contain' : 'cover', objectPosition: w.pos }} />
+							<div className="panel-pad" style={{ paddingTop: 24 }}><Btn href={w.href} kind={w.bg.includes('navy') ? 'yellow' : 'navy'}>See prices</Btn></div>
+						</article>
+					))}
+				</div>
+				<div style={{ marginTop: 28 }}><Btn href={wa('Hi Cool Wind, can you send me photos of some of your recent jobs?')} kind="line">Ask for photos of recent jobs</Btn></div>
+			</Section>
+		</>
+	)
 }

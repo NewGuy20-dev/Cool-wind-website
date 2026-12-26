@@ -1,38 +1,34 @@
 import type { Metadata } from 'next'
+import '@fontsource-variable/inter/index.css'
+import '@fontsource-variable/red-hat-display/index.css'
+import '@fontsource-variable/red-hat-text/index.css'
 import './globals.css'
-import { Inter } from 'next/font/google'
+import './site.css'
 import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from "@vercel/speed-insights/next"
-import Header from '@/components/Header'
-import Footer from '@/components/Footer'
-import FloatingCtas from '@/components/FloatingCtas'
-import CookieConsent from '@/components/CookieConsent'
 import Providers from '@/components/Providers'
-import PageTransition from '@/components/PageTransition'
 import ConditionalLayout from '@/components/ConditionalLayout'
+import { BUSINESS, SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
 	title: 'Cool Wind Services | AC & Refrigerator Spare Parts, Repairs in Thiruvalla, Kerala',
 	description:
 		'Best AC repair Thiruvalla & refrigerator service Kerala since 2009. Genuine spare parts, same-day service. Expert appliance repair Pathanamthitta. Call +91-8547229991.',
-	metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
-	alternates: {
-		canonical: '/'
-	},
+	metadataBase: new URL(SITE_URL),
 	openGraph: {
 		title: 'Cool Wind Services - Best AC Repair Thiruvalla & Refrigerator Service Kerala',
 		description: 'Expert AC repair Thiruvalla & refrigerator service Kerala since 2009. Genuine parts, same-day service, appliance repair Pathanamthitta. Call +91-8547229991.',
-		url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+		url: SITE_URL,
 		siteName: 'Cool Wind Services',
 		locale: 'en_IN',
 		type: 'website',
 		images: [
 			{
-				url: '/logo.png',
-				width: 800,
-				height: 600,
-				alt: 'Cool Wind Services - AC & Refrigerator Repair Thiruvalla Kerala'
+				url: '/og.jpg',
+				width: 1200,
+				height: 630,
+				alt: 'Cool Wind: AC and fridge repair in Thiruvalla'
 			}
 		]
 	},
@@ -40,7 +36,7 @@ export const metadata: Metadata = {
 		card: 'summary_large_image',
 		title: 'Cool Wind Services - AC Repair Thiruvalla & Refrigerator Service Kerala',
 		description: 'Expert AC repair & refrigerator service in Thiruvalla Kerala since 2009. Same-day parts delivery. Call +91-8547229991.',
-		images: ['/logo.png']
+		images: ['/og.jpg']
 	},
 	keywords: [
 		'AC repair Thiruvalla',
@@ -76,21 +72,15 @@ export const metadata: Metadata = {
 	},
 }
 
-const inter = Inter({
-	subsets: ['latin'],
-	weight: ['400', '500', '600', '700'],
-	display: 'swap',
-})
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
 	const localBusinessSchema = {
 		"@context": "https://schema.org",
 		"@type": "LocalBusiness",
-		"@id": "https://coolwindservices.com/#organization",
+		"@id": `${SITE_URL}/#organization`,
 		name: "Cool Wind Services",
 		alternateName: "Cool Wind AC & Refrigerator Service",
 		description: "Leading AC repair Thiruvalla & refrigerator service Kerala since 2009. Expert appliance repair Pathanamthitta with genuine spare parts and same-day service.",
-		url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+		url: SITE_URL,
 		telephone: "+91-8547229991",
 		email: "info@coolwindservices.com",
 		foundingDate: "2009",
@@ -138,156 +128,34 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 		paymentAccepted: ["Cash", "Credit Card", "UPI", "Bank Transfer"],
 		hasOfferCatalog: {
 			"@type": "OfferCatalog",
-			name: "AC & Refrigerator Parts and Services",
+			name: "AC and refrigerator services",
 			itemListElement: [
-				{
-					"@type": "Offer",
-					url: "https://www.coolwind.co.in/services/spare-parts/ac",
-					priceCurrency: "INR",
-					price: "2500",
-					availability: "https://schema.org/InStock",
-					itemOffered: {
-						"@type": "Product",
-						name: "AC Spare Parts Thiruvalla",
-						image: ["https://www.coolwind.co.in/logo.png"],
-						category: "Appliance Parts",
-						description: "Genuine AC spare parts for all brands in Thiruvalla Kerala",
-						brand: {
-							"@type": "Brand",
-							name: "Cool Wind Services"
-						},
-						offers: {
-							"@type": "Offer",
-							url: "https://www.coolwind.co.in/services/spare-parts/ac",
-							priceCurrency: "INR",
-							price: "2500",
-							availability: "https://schema.org/InStock"
-						},
-						aggregateRating: {
-							"@type": "AggregateRating",
-							ratingValue: "4.8",
-							reviewCount: "200"
-						}
-					}
-				},
-				{
-					"@type": "Offer",
-					url: "https://www.coolwind.co.in/services/spare-parts/refrigerator",
-					priceCurrency: "INR",
-					price: "1500",
-					availability: "https://schema.org/InStock",
-					itemOffered: {
-						"@type": "Product",
-						name: "Refrigerator Spare Parts Kerala",
-						image: ["https://www.coolwind.co.in/logo.png"],
-						category: "Appliance Parts",
-						description: "Original refrigerator spare parts with warranty in Kerala",
-						brand: {
-							"@type": "Brand",
-							name: "Cool Wind Services"
-						},
-						offers: {
-							"@type": "Offer",
-							url: "https://www.coolwind.co.in/services/spare-parts/refrigerator",
-							priceCurrency: "INR",
-							price: "1500",
-							availability: "https://schema.org/InStock"
-						},
-						aggregateRating: {
-							"@type": "AggregateRating",
-							ratingValue: "4.7",
-							reviewCount: "156"
-						}
-					}
-				},
-				{
-					"@type": "Offer",
-					url: "https://www.coolwind.co.in/services/ac-repair",
-					priceCurrency: "INR",
-					priceRange: "₹500-₹5000",
-					availability: "https://schema.org/InStock",
-					itemOffered: {
-						"@type": "Service",
-						name: "AC Repair Service Thiruvalla",
-						category: "Appliance Repair",
-						description: "Expert AC repair and installation service in Thiruvalla Pathanamthitta"
-					}
-				},
-				{
-					"@type": "Offer",
-					url: "https://www.coolwind.co.in/services/refrigerator-repair",
-					priceCurrency: "INR",
-					priceRange: "₹600-₹8000",
-					availability: "https://schema.org/InStock",
-					itemOffered: {
-						"@type": "Service", 
-						name: "Refrigerator Repair Service Kerala",
-						category: "Appliance Repair",
-						description: "Professional refrigerator repair service across Kerala"
-					}
-				}
-			]
+				["AC repair and installation", "/services/ac-repair"],
+				["Refrigerator repair", "/services/refrigerator-repair"],
+				["AC spare parts", "/services/spare-parts/ac"],
+				["Refrigerator spare parts", "/services/spare-parts/refrigerator"],
+			].map(([name, path]) => ({
+				"@type": "Offer",
+				itemOffered: { "@type": "Service", name, url: `${SITE_URL}${path}`, areaServed: "Thiruvalla and Pathanamthitta, Kerala" }
+			}))
 		},
-		aggregateRating: {
-			"@type": "AggregateRating",
-			ratingValue: "4.8",
-			reviewCount: "150",
-			bestRating: "5",
-			worstRating: "1"
-		},
-		review: [
-			{
-				"@type": "Review",
-				reviewRating: {
-					"@type": "Rating",
-					ratingValue: "5"
-				},
-				author: {
-					"@type": "Person",
-					name: "Ravi Kumar"
-				},
-				reviewBody: "Excellent AC repair service in Thiruvalla. Fixed my Samsung AC same day with genuine parts."
-			},
-			{
-				"@type": "Review", 
-				reviewRating: {
-					"@type": "Rating",
-					ratingValue: "5"
-				},
-				author: {
-					"@type": "Person",
-					name: "Priya Nair"
-				},
-				reviewBody: "Best refrigerator service in Kerala. Professional team and reasonable prices."
-			}
-		],
 		sameAs: [
 			"https://www.facebook.com/coolwindservices",
 			"https://www.instagram.com/coolwindservices", 
-			"https://maps.google.com/?q=Cool+Wind+Services+Thiruvalla"
+			BUSINESS.googleListing
 		]
 	}
 
 	const websiteSchema = {
 		"@context": "https://schema.org",
 		"@type": "WebSite",
-		"@id": `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/#website`,
-		url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+		"@id": `${SITE_URL}/#website`,
+		url: SITE_URL,
 		name: "Cool Wind Services",
 		description: "AC repair Thiruvalla & refrigerator service Kerala since 2009",
 		publisher: {
-			"@id": `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/#organization`
+			"@id": `${SITE_URL}/#organization`
 		},
-		potentialAction: [
-			{
-				"@type": "SearchAction",
-				target: {
-					"@type": "EntryPoint",
-					urlTemplate: `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/search?q={search_term_string}`
-				},
-				"query-input": "required name=search_term_string"
-			}
-		],
 		inLanguage: ["en-IN"]
 	}
 
@@ -346,12 +214,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 				<meta name="business:contact_data:country_name" content="India" />
 				<meta name="business:contact_data:phone_number" content="+91-8547229991" />
 			</head>
-			<body className={`${inter.className} min-h-screen antialiased`}>
+			<body className="min-h-screen antialiased">
 				<Providers>
 					<ConditionalLayout>
-						<PageTransition>
-							{children}
-						</PageTransition>
+						{children}
 					</ConditionalLayout>
 				</Providers>
 				<Analytics />

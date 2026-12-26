@@ -1,6 +1,9 @@
+// Follows the live domain, the same way lib/site.ts does.
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://cool-wind-website.vercel.app')).replace(/\/$/, '')
+
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-    siteUrl: 'https://coolwind.co.in',
+    siteUrl,
     generateRobotsTxt: true,
     generateIndexSitemap: false,
     exclude: [
@@ -11,7 +14,8 @@ module.exports = {
         '/dashboard-wind-ops/*',
         '/robots.txt',
         '/sitemap.xml',
-        '/icon.png'
+        '/icon.png',
+        '/og.jpg'
     ],
     robotsTxtOptions: {
         policies: [
@@ -20,9 +24,6 @@ module.exports = {
                 allow: '/',
                 disallow: ['/api/', '/admin/', '/private/', '/dashboard-wind-ops/']
             }
-        ],
-        additionalSitemaps: [
-            'https://coolwind.co.in/sitemap.xml'
         ]
     },
     changefreq: 'daily',

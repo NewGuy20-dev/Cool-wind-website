@@ -85,8 +85,8 @@ export async function POST(request: NextRequest) {
       service_type: service_type?.trim(),
       service_details: service_details?.trim(),
       service_date,
-      status: 'approved',
-      approved_at: new Date().toISOString()
+      // Shown on the site once someone approves it in the dashboard
+      status: 'pending'
     })
     
     if (error) {

@@ -2,12 +2,12 @@
 	"projects": [
 		{
 			"id": "ac-repair-thiruvalla-001",
-			"title": "Samsung AC Installation - Residential",
-			"category": "ac_repair",
+			"title": "Samsung AC with ductwork",
+			"category": "installation",
 			"location": "Thiruvalla",
 			"date": "2024-01-15",
-			"description": "Complete AC installation with ductwork",
-			"images": ["/images/portfolio/project-001-before.jpg"],
+			"description": "A complete AC installation for a home in Thiruvalla, ductwork included.",
+			"image": "",
 			"featured": true
 		}
 	]

@@ -1,34 +1,29 @@
 'use client'
 
+import type { MouseEvent, ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
-import Header from '@/components/Header'
-import Footer from '@/components/Footer'
-import FloatingCtas from '@/components/FloatingCtas'
 import CookieConsent from '@/components/CookieConsent'
+import SiteFooter from '@/components/site/SiteFooter'
+import SiteHeader from '@/components/site/SiteHeader'
+import { analytics } from '@/lib/analytics'
 
-interface ConditionalLayoutProps {
-  children: React.ReactNode
-}
+export default function ConditionalLayout({ children }: { children: ReactNode }) {
+	const pathname = usePathname() || '/'
+	// The admin dashboard has its own layout and styles.
+	if (pathname.startsWith('/dashboard-wind-ops')) return <>{children}</>
 
-export default function ConditionalLayout({ children }: ConditionalLayoutProps) {
-  const pathname = usePathname()
-  
-  // Hide header/footer for admin dashboard routes
-  const isAdminRoute = pathname?.startsWith('/dashboard-wind-ops')
-  
-  if (isAdminRoute) {
-    // Admin routes: render only children (no header/footer)
-    return <>{children}</>
-  }
-  
-  // Regular website routes: render with header/footer
-  return (
-    <>
-      <Header />
-      {children}
-      <Footer />
-      <FloatingCtas />
-      <CookieConsent />
-    </>
-  )
+	const track = (e: MouseEvent) => {
+		const href = (e.target as HTMLElement).closest?.('a')?.getAttribute('href') || ''
+		if (href.startsWith('tel:')) analytics.phoneCallClick(pathname)
+		if (href.startsWith('https://wa.me/')) analytics.whatsappClick(pathname)
+	}
+	return (
+		<div className="cw" onClickCapture={track}>
+			<a className="skip" href="#main">Skip to the page</a>
+			<SiteHeader />
+			<main id="main">{children}</main>
+			<SiteFooter />
+			{process.env.NEXT_PUBLIC_GA_ID ? <CookieConsent /> : null}
+		</div>
+	)
 }
