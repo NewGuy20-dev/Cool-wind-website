@@ -1,5 +1,5 @@
-// Follows the live domain, the same way lib/site.ts does.
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://cool-wind-website.vercel.app')).replace(/\/$/, '')
+// Same address as lib/site.ts
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://cool-wind-website.vercel.app').replace(/\/$/, '')
 
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {

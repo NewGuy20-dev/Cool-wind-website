@@ -15,13 +15,12 @@ export const TEL = `tel:${BUSINESS.phoneE164}`
 export const wa = (message = 'Hi Cool Wind, I need help with my appliance.') =>
 	`https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(message)}`
 
-/** Public address of the site. On Vercel this follows the production domain automatically. */
-export const SITE_URL = (
-	process.env.NEXT_PUBLIC_SITE_URL ||
-	(process.env.VERCEL_PROJECT_PRODUCTION_URL
-		? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-		: 'https://cool-wind-website.vercel.app')
-).replace(/\/$/, '')
+/**
+ * Public address of the site, used for share previews, canonical links and the sitemap.
+ * coolwind.co.in is no longer registered (checked December 2026), so this uses the Vercel address.
+ * When a domain is connected again, set NEXT_PUBLIC_SITE_URL in Vercel and redeploy.
+ */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://cool-wind-website.vercel.app').replace(/\/$/, '')
 
 /** Real reviews from the shop's Google listing. */
 export const GOOGLE_REVIEWS = [

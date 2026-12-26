@@ -215,7 +215,8 @@
 	.room .wipe { clip-path: polygon(64% 0, 100% 0, 100% 100%, 30% 100%); }
 	.room .shade { background: linear-gradient(180deg, rgba(7, 24, 34, 0.5) 0%, rgba(7, 24, 34, 0.42) 36%, rgba(7, 24, 34, 0) 50%, rgba(7, 24, 34, 0) 78%, rgba(7, 24, 34, 0.72) 90%); }
 	.cw .wide { display: none; }
-	.pin .stage { width: 100vw; }
+	.pin .stage { width: min(100vw, (100svh - 370px) * 2.0833); }
+	.pin .stage-wrap { padding-bottom: 92px; }
 	.parts-view { margin-left: calc((100vw - 720px) / 2); }
 	.parts-view .part-label, .pin .labels { display: none; }
 	.cw .map .town { font-size: 29px; }
